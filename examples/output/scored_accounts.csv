@@ -1,0 +1,9 @@
+account_key,domain,company_name,industry,country,employee_count,annual_revenue_usd,account_score,account_tier,contact_count,outbound_ready_contacts,best_contact_fit_score,best_prospect_score,abm_status
+cedarmanufacturing.example,cedarmanufacturing.example,Cedar Manufacturing,manufacturing,India,1500.0,350000000.0,100,A,1,0,100,100,account_or_contact_review
+harborlinedata.example,harborlinedata.example,Harborline Data,saas,Singapore,700.0,140000000.0,100,A,1,0,60,92,account_or_contact_review
+meridianprocuretech.example,meridianprocuretech.example,Meridian ProcureTech,procurement technology,India,850.0,120000000.0,100,A,1,1,100,100,has_outbound_ready_contact
+northstarcloud.example,northstarcloud.example,Northstar Cloud,saas,United States,250.0,80000000.0,100,A,1,1,100,100,has_outbound_ready_contact
+redwoodops.example,redwoodops.example,Redwood Ops,information technology,India,300.0,50000000.0,100,A,1,0,100,100,account_or_contact_review
+summitgrowthlabs.example,summitgrowthlabs.example,Summit Growth Labs,saas,United States,120.0,25000000.0,100,A,1,1,40,88,has_outbound_ready_contact
+lakeviewanalytics.example,lakeviewanalytics.example,Lakeview Analytics,analytics,Germany,500.0,65000000.0,85,A,1,1,100,88,has_outbound_ready_contact
+bluepeaksystems.example,bluepeaksystems.example,BluePeak Systems,software,United Kingdom,40.0,8000000.0,70,B,1,1,100,76,has_outbound_ready_contact

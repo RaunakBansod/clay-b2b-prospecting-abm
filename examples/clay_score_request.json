@@ -1,0 +1,26 @@
+{
+  "records": [
+    {
+      "company_name": "Northstar Cloud",
+      "website": "https://northstarcloud.example",
+      "industry": "SaaS",
+      "employee_count": 250,
+      "country": "United States",
+      "annual_revenue_usd": 80000000,
+      "technology_keywords": "AWS;Salesforce;Snowflake",
+      "intent_signals": "hiring;digital_transformation",
+      "first_name": "Maya",
+      "last_name": "Shah",
+      "job_title": "VP of Marketing",
+      "department": "Marketing",
+      "seniority": "VP",
+      "work_email": "maya@northstarcloud.example",
+      "email_verification_status": "verified",
+      "email_verification_source": "Demo verifier",
+      "source_name": "Approved event attendee list",
+      "source_url": "https://example.com/source/northstar",
+      "source_is_approved": true,
+      "do_not_contact": false
+    }
+  ]
+}

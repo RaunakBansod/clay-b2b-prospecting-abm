@@ -1,0 +1,27 @@
+column_name,entity,stage,required,description,example
+source_company_name,account,01_source,true,Company name from an approved source,Northstar Cloud
+website,account,01_source,true,Company website or canonical URL,https://northstarcloud.example
+domain,account,01_source,false,Canonical lowercase company domain without URL path,northstarcloud.example
+source_url,provenance,01_source,true,URL or provider record reference for source traceability,https://example.com/source-record/123
+contact_source,provenance,03_contact_discovery,false,Provider/source reference for discovered contact,Configured contact-data provider
+source_name,provenance,01_source,true,Name of approved list or data provider,Approved event list
+industry,account,02_company_enrichment,false,Normalized company industry,SaaS
+employee_count,account,02_company_enrichment,false,Estimated employee count,250
+country,account,02_company_enrichment,false,Company headquarters country,United States
+annual_revenue_usd,account,02_company_enrichment,false,Estimated annual revenue in USD,80000000
+technology_keywords,account,02_company_enrichment,false,Semicolon-separated detected technologies,"AWS; Salesforce; Snowflake"
+intent_signals,account,02_company_enrichment,false,Semicolon-separated approved buying signals,"hiring; digital_transformation"
+first_name,contact,03_contact_discovery,false,Contact first name,Maya
+last_name,contact,03_contact_discovery,false,Contact last name,Shah
+job_title,contact,03_contact_discovery,false,Current professional job title,VP of Marketing
+department,contact,03_contact_discovery,false,Normalized department,Marketing
+seniority,contact,03_contact_discovery,false,Normalized seniority,VP
+work_email,contact,04_email,false,Business email returned by an approved source,maya@northstarcloud.example
+email_discovery_source,provenance,04_email,false,Provider/source that returned the candidate email,Configured contact-data provider
+email_discovered_at,provenance,04_email,false,Timestamp the candidate email was sourced,2026-12-01T09:20:00Z
+email_verification_status,contact,04_email,false,Status returned by the configured verifier,verified
+email_verification_source,provenance,04_email,false,Name of verifier or Clay integration,Configured verifier
+email_verified_at,provenance,04_email,false,Timestamp the verification result was received,2026-12-01T09:25:00Z
+source_is_approved,provenance,05_controls,true,Whether source is approved for this use,true
+do_not_contact,compliance,05_controls,true,Suppression flag from CRM or policy list,false
+record_last_enriched_at,provenance,05_controls,false,Timestamp for last enrichment run,2026-12-01T09:30:00Z

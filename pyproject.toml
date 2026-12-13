@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clay-b2b-prospecting-abm"
+version = "1.0.0"
+description = "A reference B2B prospect sourcing, enrichment, scoring and ABM handoff pipeline designed to complement Clay workflows."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Portfolio reference project" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+api = ["fastapi>=0.110", "uvicorn[standard]>=0.27"]
+
+[project.scripts]
+prospect-pipeline = "prospecting.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

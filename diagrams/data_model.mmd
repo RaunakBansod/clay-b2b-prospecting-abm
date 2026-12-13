@@ -1,0 +1,38 @@
+erDiagram
+  ACCOUNT ||--o{ CONTACT : has
+  ACCOUNT {
+    string domain PK
+    string company_name
+    string industry
+    int employee_count
+    string country
+    float annual_revenue_usd
+    string technology_keywords
+    string intent_signals
+    int account_score
+    string account_tier
+  }
+  CONTACT {
+    string contact_id PK
+    string domain FK
+    string full_name
+    string job_title
+    string department
+    string seniority
+    string work_email
+    string email_verification_status
+    int contact_fit_score
+    int final_score
+    string prospect_tier
+    boolean outbound_eligible
+  }
+  SOURCE_RECORD {
+    string source_name
+    string source_url
+    boolean source_is_approved
+    string record_last_enriched_at
+  }
+  SUPPRESSION {
+    string work_email
+    boolean do_not_contact
+  }

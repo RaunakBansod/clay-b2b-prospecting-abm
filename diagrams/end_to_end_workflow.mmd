@@ -1,0 +1,19 @@
+flowchart TD
+  A[New source account] --> B{Approved source?}
+  B -->|No| X[Hold: source not approved]
+  B -->|Yes| C[Enrich company and resolve domain]
+  C --> D{Usable account identity?}
+  D -->|No| Y[Review: missing or ambiguous account]
+  D -->|Yes| E[Discover contacts by buyer criteria]
+  E --> F{Relevant contact found?}
+  F -->|No| Z[Keep account in account-level nurture/research queue]
+  F -->|Yes| G[Find candidate work email]
+  G --> H[Run configured email verification]
+  H --> I[Normalize and deduplicate]
+  I --> J[Calculate account and contact scores]
+  J --> K{All eligibility gates pass?}
+  K -->|No| L[Hold with explicit reason codes]
+  K -->|Yes| M[Human review / CRM handoff]
+  M --> N[Sequence enrollment under campaign rules]
+  N --> O[Capture campaign outcome]
+  O --> P[Refine ICP, source and scoring rules]

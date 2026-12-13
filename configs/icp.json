@@ -1,0 +1,70 @@
+{
+  "target_industries": [
+    "saas",
+    "software",
+    "information technology",
+    "procurement technology",
+    "manufacturing",
+    "analytics"
+  ],
+  "employee_count_min": 50,
+  "employee_count_max": 2000,
+  "target_countries": [
+    "india",
+    "united states",
+    "united kingdom",
+    "uae",
+    "singapore"
+  ],
+  "revenue_min_usd": 10000000,
+  "revenue_max_usd": 1000000000,
+  "target_technology_keywords": [
+    "salesforce",
+    "hubspot",
+    "snowflake",
+    "aws",
+    "azure",
+    "sap",
+    "oracle"
+  ],
+  "target_intent_signals": [
+    "hiring",
+    "funding",
+    "new_market",
+    "technology_change",
+    "digital_transformation"
+  ],
+  "target_departments": [
+    "growth",
+    "marketing",
+    "sales",
+    "operations",
+    "procurement",
+    "revenue operations"
+  ],
+  "target_seniority": [
+    "manager",
+    "director",
+    "vp",
+    "cxo",
+    "founder",
+    "head"
+  ],
+  "target_title_keywords": [
+    "growth",
+    "revenue operations",
+    "marketing operations",
+    "sales operations",
+    "procurement",
+    "supply chain",
+    "business operations"
+  ],
+  "consumer_email_domains": [
+    "gmail.com",
+    "yahoo.com",
+    "outlook.com",
+    "hotmail.com",
+    "icloud.com",
+    "proton.me"
+  ]
+}

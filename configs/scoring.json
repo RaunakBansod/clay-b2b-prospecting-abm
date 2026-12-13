@@ -1,0 +1,25 @@
+{
+  "account_component_weights": {
+    "industry": 25,
+    "company_size": 20,
+    "geography": 15,
+    "revenue": 10,
+    "intent": 15,
+    "technology": 10,
+    "completeness": 5
+  },
+  "combined_score_weights": {
+    "account_score": 0.8,
+    "contact_fit_score": 0.2
+  },
+  "tier_thresholds": {
+    "A": 80,
+    "B": 65,
+    "C": 50
+  },
+  "minimum_outbound_score": 65,
+  "minimum_contact_fit_score": 40,
+  "require_verified_email": true,
+  "require_approved_source": true,
+  "block_consumer_email_domains": true
+}

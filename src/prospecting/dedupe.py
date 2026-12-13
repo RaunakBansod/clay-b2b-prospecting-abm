@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from .normalize import normalize_email_status
+
 
 def contact_key(record: dict[str, Any]) -> str:
     email = str(record.get("work_email") or "").strip().lower()
@@ -19,7 +21,7 @@ def contact_key(record: dict[str, Any]) -> str:
 
 
 def deduplicate_records(records: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
-    """Keep the first record and fill its blank fields from later duplicates."""
+    """Keep the first record, merge safe fields and fail closed on conflicts."""
     unique: list[dict[str, Any]] = []
     by_key: dict[str, dict[str, Any]] = {}
     duplicate_count = 0
@@ -35,6 +37,12 @@ def deduplicate_records(records: list[dict[str, Any]]) -> tuple[list[dict[str, A
         "job_title",
         "department",
         "seniority",
+    }
+    verification_priority = {
+        "verified": 0,
+        "unknown": 1,
+        "risky": 2,
+        "invalid": 3,
     }
 
     for original in records:
@@ -54,8 +62,8 @@ def deduplicate_records(records: list[dict[str, Any]]) -> tuple[list[dict[str, A
         duplicate_count += 1
 
         # A repeated email can reflect a stale employer or conflicting source
-        # identity. Keep one row for processing, but hold it for review rather
-        # than silently assigning the person to whichever company came first.
+        # identity. Hold it for review rather than silently assigning the
+        # person to whichever company appeared first.
         conflicts = set(existing.get("dedupe_conflicts") or [])
         conflict_values = dict(existing.get("dedupe_conflict_values") or {})
         for field in conflict_fields:
@@ -73,9 +81,20 @@ def deduplicate_records(records: list[dict[str, Any]]) -> tuple[list[dict[str, A
         existing["dedupe_conflict_values"] = conflict_values
         existing["dedupe_requires_review"] = bool(conflicts)
 
-        # Merge safety controls conservatively across duplicates: one positive
-        # suppression signal blocks the contact, and one unapproved source
-        # keeps the combined record unapproved. Never let row order weaken a gate.
+        # Preserve the most restrictive email-verification result across
+        # duplicate rows. A verified row must never mask a risky/invalid/
+        # unknown result simply because it appeared first.
+        status_values = {
+            normalize_email_status(existing.get("email_verification_status")),
+            normalize_email_status(row.get("email_verification_status")),
+        }
+        worst_status = max(status_values, key=lambda status: verification_priority[status])
+        existing["email_verification_status"] = worst_status
+        if len(status_values) > 1:
+            existing["dedupe_email_verification_statuses"] = sorted(status_values)
+
+        # Merge safety controls conservatively: any positive suppression flag
+        # blocks the contact, and any unapproved source keeps it unapproved.
         existing["do_not_contact"] = bool(existing.get("do_not_contact", True)) or bool(
             row.get("do_not_contact", True)
         )
@@ -84,7 +103,12 @@ def deduplicate_records(records: list[dict[str, Any]]) -> tuple[list[dict[str, A
         )
 
         for field, value in row.items():
-            if field in {"do_not_contact", "source_is_approved"}:
+            if field in {
+                "do_not_contact",
+                "source_is_approved",
+                "email_verification_status",
+                "dedupe_email_verification_statuses",
+            }:
                 continue
             if existing.get(field) in (None, "", [], {}) and value not in (None, "", [], {}):
                 existing[field] = value

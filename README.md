@@ -128,7 +128,7 @@ PYTHONPATH=src python -m prospecting.cli --input data/sample_prospects.csv --out
 
 ### Expected demo summary
 
-The supplied fictional CSV contains 9 rows. The pipeline removes 1 duplicate contact, scores the remaining 8, rolls them into 8 account records, and places 5 into the illustrative `outbound_ready.csv` output using the default demo configuration. The included automated test suite contains 15 passing tests. These are reproducible software test results, **not** business KPIs, deliverability results, or Aerchain metrics.
+The supplied fictional CSV contains 9 rows. The pipeline removes 1 duplicate contact, scores the remaining 8, rolls them into 8 account records, and places 5 into the illustrative `outbound_ready.csv` output using the default demo configuration. The included automated test suite contains 16 passing tests. These are reproducible software test results, **not** business KPIs, deliverability results, or Aerchain metrics.
 
 ## 5. Configure your ICP and scoring
 

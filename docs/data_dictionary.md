@@ -39,6 +39,7 @@ The Clay-to-pipeline contract is defined by [`configs/clay_table_blueprint.csv`]
 | `final_score` | Configured blend of account score and contact fit. |
 | `prospect_tier` | Tier based on the final combined score. |
 | `dedupe_conflicts` / `dedupe_conflict_values` / `dedupe_requires_review` | Conflicting identity/account fields and their observed values across duplicate rows; any conflict requires manual review. |
+| `dedupe_email_verification_statuses` | Different verification states observed for the same email across duplicate rows; the most restrictive state is retained and the alternatives are recorded for audit. |
 | `outbound_eligible` | True only when all configured score, email, source, suppression and duplicate-identity gates pass. |
 | `eligibility_reasons` | List of reason codes explaining why a record is held. |
 | `abm_status` | Account-level rollup: has an outbound-ready contact or needs review. |

@@ -49,3 +49,24 @@ def test_duplicate_email_with_conflicting_company_is_flagged_for_review():
     assert "company_name" in rows[0]["dedupe_conflicts"]
     assert "domain" in rows[0]["dedupe_conflicts"]
     assert set(rows[0]["dedupe_conflict_values"]["company_name"]) == {"Northstar Cloud", "Different Company"}
+
+
+def test_duplicate_email_keeps_most_restrictive_verification_status():
+    verified = normalize_record({
+        "work_email": "person@company.example",
+        "email_verification_status": "verified",
+        "source_is_approved": "true",
+        "do_not_contact": "false",
+    })
+    risky = normalize_record({
+        "work_email": "person@company.example",
+        "email_verification_status": "risky",
+        "source_is_approved": "true",
+        "do_not_contact": "false",
+    })
+
+    rows, duplicate_count = deduplicate_records([verified, risky])
+
+    assert duplicate_count == 1
+    assert rows[0]["email_verification_status"] == "risky"
+    assert rows[0]["dedupe_email_verification_statuses"] == ["risky", "verified"]

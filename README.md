@@ -106,7 +106,7 @@ cd clay-b2b-prospecting-abm
 # Create and activate a virtual environment
 python -m venv .venv
 # Windows PowerShell:
-.venv\\Scripts\\Activate.ps1
+.venv\Scripts\Activate.ps1
 # macOS / Linux:
 source .venv/bin/activate
 
@@ -181,9 +181,9 @@ curl http://127.0.0.1:8000/health
 Score a record:
 
 ```bash
-curl -X POST http://127.0.0.1:8000/score \\
-  -H "Content-Type: application/json" \\
-  -H "X-API-Key: replace-with-a-long-random-secret" \\
+curl -X POST http://127.0.0.1:8000/score \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: replace-with-a-long-random-secret" \
   -d '{
     "records": [{
       "company_name": "Northstar Cloud",
